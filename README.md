@@ -8,6 +8,7 @@ Static site, no build step. Deployable on GitHub Pages, Netlify or Cloudflare Pa
 - `404.html` — shown by GitHub Pages for any address that does not exist; it is `noindex`, and every link and file in it starts with `/` so it works at any depth
 - `privacy.html` — privacy notice (fill in the yellow `[placeholders]`)
 - `assets/site.css` — the styles for every page; `assets/page.js` — the script for the service pages and the 404 page (the home page keeps its own inline script for the proposal tabs and the form); `assets/logo.png` — the square logo Google and phones use
+- `favicon.ico` (16, 32 and 48 px) and `assets/favicon-192.png` — the site icon shown in browser tabs and next to the site in Google results; keep them at these addresses, since Google only picks up an icon it can fetch as a file
 - `i18n/` — languages: `i18n.js` (the language menu and loader) plus one file per language
 - `og.png` — social preview image (1200×630) shown when the site is shared; if you change its words, update `og:image:alt` and `twitter:image:alt` in every page to match
 - `robots.txt` and `sitemap.xml` — tell search engines what to crawl; the sitemap lists every page, so add new pages to it and update `lastmod` when a page changes
