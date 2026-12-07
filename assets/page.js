@@ -1,11 +1,11 @@
 /* Scavelo: script shared by the service pages and the 404 page.
    The home page keeps its own inline script (it also runs the proposal tabs and the contact form).
-   Load i18n/i18n.js before this file. */
+   Load i18n/i18n.js (and, on a translated copy, that language's file) before this file. */
 (function () {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let dict = null; // the chosen language's data; null means English
+  /* The page is already written in its language; a translated copy also loads its language file before this script */
+  const lang = ScaveloI18n.pageLang(), dict = lang === 'en' ? null : (window.SCAVELO_I18N[lang] || null);
   const t = en => (dict && dict.strings[en]) || en;
-  const I18N_SKIP = 'script,style,[data-f],#lang,[data-i18n-skip]';
 
   /* ---- Header: hairline once the page scrolls, dark glass over dark sections ---- */
   const nav = document.getElementById('nav'), menuBtn = document.getElementById('menu-btn'), links = document.getElementById('links');
@@ -60,47 +60,8 @@
     addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); run();
   }
 
-  /* ---- Example proposal: its text comes from the language file's "proposals" list (same order as the home page) ---- */
-  const doc = document.querySelector('[data-proposal]');
-  const field = f => doc.querySelector('[data-f=' + f + ']');
-  const enProposal = doc && {
-    project: field('project').textContent, problem: field('problem').textContent,
-    time: field('time').textContent, price: field('price').textContent,
-    items: [...field('items').children].map(li => li.textContent)
-  };
-  function fillProposal() {
-    if (!doc) return;
-    const tr = dict && dict.proposals && dict.proposals[+doc.dataset.proposal];
-    const p = tr ? { ...enProposal, ...tr } : enProposal;
-    ['project', 'problem', 'time', 'price'].forEach(f => { field(f).textContent = p[f]; });
-    const ul = field('items'); ul.innerHTML = '';
-    p.items.forEach(text => { const li = document.createElement('li'); li.textContent = text; ul.appendChild(li); });
-  }
-
-  /* ---- Language menu: ?lang= in the URL, then the saved choice, then the browser language ---- */
-  const descTag = document.querySelector('meta[name="description"]');
-  const EN_META = { title: document.title, description: descTag ? descTag.content : '' };
-  let langRequest = 0;
-  async function setLang(next, persist) {
-    const ticket = ++langRequest; let data = null;
-    if (next !== 'en') {
-      ScaveloI18n.setLoading(true);
-      try { data = await ScaveloI18n.load(next); } catch (e) { console.warn('Scavelo:', e.message); ScaveloI18n.setLoading(false); return; }
-      ScaveloI18n.setLoading(false);
-      if (ticket !== langRequest) return; // a newer choice arrived while this one was loading
-    }
-    dict = data;
-    document.documentElement.lang = next;
-    ScaveloI18n.translate(dict && dict.strings, I18N_SKIP);
-    document.title = t(EN_META.title);
-    if (descTag) descTag.content = t(EN_META.description);
-    ScaveloI18n.setCurrent(next);
-    menuBtn.setAttribute('aria-label', t(links.classList.contains('open') ? 'Close menu' : 'Open menu'));
-    fillProposal();
-    if (persist) ScaveloI18n.remember(next);
-  }
-  ScaveloI18n.mountMenu(document.getElementById('lang'), code => setLang(code, true));
-  ScaveloI18n.setCurrent('en');
-  const startLang = ScaveloI18n.detect();
-  if (startLang !== 'en') setLang(startLang, false);
+  /* ---- Language menu: every language has its own copy of this page (see tools/build-languages.js); the menu opens it ---- */
+  ScaveloI18n.mountMenu(document.getElementById('lang'), ScaveloI18n.go);
+  ScaveloI18n.setCurrent(lang);
+  ScaveloI18n.followChoice();
 })();

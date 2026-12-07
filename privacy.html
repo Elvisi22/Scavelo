@@ -98,8 +98,8 @@ footer a:hover{color:#fff}
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="index.html">Scavelo<i>.</i></a>
-    <a class="back" href="index.html">Back to site</a>
+    <a class="brand" href="/">Scavelo<i>.</i></a>
+    <a class="back" href="/">Back to site</a>
     <div class="lang" id="lang"></div>
   </div>
 </header>
@@ -203,31 +203,14 @@ footer a:hover{color:#fff}
   </div>
 </main>
 
-<footer><div class="wrap"><span>© 2027 Scavelo. All rights reserved.</span><a href="index.html">Back to site</a></div></footer>
+<footer><div class="wrap"><span>© 2027 Scavelo. All rights reserved.</span><a href="/">Back to site</a></div></footer>
 
-<script src="i18n/i18n.js"></script>
+<script src="/i18n/i18n.js"></script>
 <script>
-/* Languages: English is in the HTML; the others load from i18n/<code>.js on demand (see i18n/i18n.js) */
-const EN_TITLE=document.title;
-let langRequest=0;
-async function setLang(next,persist){
-  const ticket=++langRequest;let data=null;
-  if(next!=='en'){
-    ScaveloI18n.setLoading(true);
-    try{data=await ScaveloI18n.load(next)}catch(e){console.warn('Scavelo:',e.message);ScaveloI18n.setLoading(false);return}
-    ScaveloI18n.setLoading(false);
-    if(ticket!==langRequest)return;
-  }
-  document.documentElement.lang=next;
-  ScaveloI18n.translate(data&&data.privacy.strings,'script,style,#lang');
-  document.title=data?data.privacy.title:EN_TITLE;
-  ScaveloI18n.setCurrent(next);
-  if(persist)ScaveloI18n.remember(next);
-}
-ScaveloI18n.mountMenu(document.getElementById('lang'),code=>setLang(code,true));
-ScaveloI18n.setCurrent('en');
-const startLang=ScaveloI18n.detect();
-if(startLang!=='en')setLang(startLang,false);
+/* Language menu: every language has its own copy of this notice (see tools/build-languages.js); the menu opens it */
+ScaveloI18n.mountMenu(document.getElementById('lang'),ScaveloI18n.go);
+ScaveloI18n.setCurrent(ScaveloI18n.pageLang());
+ScaveloI18n.followChoice();
 
 /* Contents sidebar: highlight the section being read */
 const tocLinks=[...document.querySelectorAll('.toc a')],docSections=[...document.querySelectorAll('.doc section')];

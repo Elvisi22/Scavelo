@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="color">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Développement d’API en Spring Boot et NestJS | Scavelo</title>
+<meta name="description" content="API REST et gRPC de production développées dans votre dépôt : conception du schéma, authentification, doc OpenAPI et tests. Prix fixe dès €1,500 par service.">
+<link rel="canonical" href="https://scavelostudio.co.uk/fr/api-development/">
+<link rel="alternate" hreflang="en" href="https://scavelostudio.co.uk/api-development/">
+<link rel="alternate" hreflang="sq" href="https://scavelostudio.co.uk/sq/api-development/">
+<link rel="alternate" hreflang="it" href="https://scavelostudio.co.uk/it/api-development/">
+<link rel="alternate" hreflang="de" href="https://scavelostudio.co.uk/de/api-development/">
+<link rel="alternate" hreflang="fr" href="https://scavelostudio.co.uk/fr/api-development/">
+<link rel="alternate" hreflang="es" href="https://scavelostudio.co.uk/es/api-development/">
+<link rel="alternate" hreflang="x-default" href="https://scavelostudio.co.uk/api-development/">
+<meta name="theme-color" content="#FBFBFD">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scavelo">
+<meta property="og:title" content="Développement d’API en Spring Boot et NestJS | Scavelo">
+<meta property="og:description" content="API REST et gRPC de production développées dans votre dépôt : conception du schéma, authentification, doc OpenAPI et tests. Prix fixe dès €1,500 par service.">
+<meta property="og:url" content="https://scavelostudio.co.uk/fr/api-development/">
+<meta property="og:image" content="https://scavelostudio.co.uk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scavelo. Websites, online stores and logo design. Written scope and fixed price within 48 hours. Tirana, Albania, United Kingdom, scavelostudio.co.uk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Scavelo. Websites, online stores and logo design. Written scope and fixed price within 48 hours. Tirana, Albania, United Kingdom, scavelostudio.co.uk">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<!-- Entrance animations are for people only: automated browsers, such as AI agents, get every section in its final state at once -->
+<script>if(!navigator.webdriver)document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://scavelostudio.co.uk/fr/api-development/#service",
+      "name": "Développement d’API et backend",
+      "serviceType": "API development",
+      "description": "API REST et gRPC de production développées dans votre dépôt : conception du schéma, authentification, doc OpenAPI et tests. Prix fixe dès €1,500 par service.",
+      "url": "https://scavelostudio.co.uk/fr/api-development/",
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": "https://scavelostudio.co.uk/#organization",
+        "name": "Scavelo",
+        "url": "https://scavelostudio.co.uk/"
+      },
+      "areaServed": [
+        "GB",
+        "EU",
+        "US"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "url": "https://scavelostudio.co.uk/fr/api-development/",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 1500,
+          "priceCurrency": "EUR"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://scavelostudio.co.uk/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "API et services",
+          "item": "https://scavelostudio.co.uk/fr/api-development/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Travaillez-vous dans notre dépôt ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le travail se fait dans votre dépôt dès le premier commit, selon votre modèle de branches, vos conventions et votre processus de revue : votre équipe relit chaque modification et le code lui appartient pleinement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Développez-vous en Java ou en TypeScript ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les deux. Nous développons en Spring Boot avec Java 17 ou en NestJS avec TypeScript, en général selon ce que votre équipe utilise déjà, pour qu’elle puisse maintenir le code après la livraison."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Et si nous avons besoin d’un renfort backend dans la durée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le forfait d’ingénierie vous donne 25 heures de renfort backend senior par mois pour €1,500, avec une réponse le jour même aux heures ouvrées CET et un rapport mensuel de tout ce qui a été livré."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment fonctionne concrètement le prix fixe ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Envoyez votre demande et vous recevez un périmètre d’une page couvrant livrables, prix et calendrier. Le travail démarre après un acompte de 50% et le solde est dû à la livraison. Tout ce qui sort de ce périmètre écrit est chiffré séparément avant d’être réalisé, de sorte que la facture finale correspond au montant convenu."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+
+<header class="nav-bar" id="nav">
+  <div class="wrap nav">
+    <a class="brand" href="/fr/" aria-label="Scavelo, page d’accueil"><span class="mark">Scavelo<i>.</i></span><span class="tag">Studio d’ingénierie</span></a>
+    <nav class="links" id="links" aria-label="Menu principal">
+      <a href="/fr/#fix" style="--i:0">Vos défis</a>
+      <a class="active" href="/fr/#services" style="--i:1">Services</a>
+      <a href="/fr/#pricing" style="--i:2">Tarifs</a>
+      <a href="/fr/#process" style="--i:3">Méthode</a>
+      <a href="/fr/#faq" style="--i:4">FAQ</a>
+      <a class="btn btn-sm" href="/fr/?service=API+or+microservice#contact" style="--i:5">Demander un devis</a>
+    </nav>
+    <div class="lang" id="lang"></div>
+    <button class="menu-btn" id="menu-btn" data-i18n-skip aria-controls="links" aria-expanded="false" aria-label="Ouvrir le menu"><span class="bars" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main data-tone="api">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <nav aria-label="Fil d’Ariane"><ol class="crumbs"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/#services">Services</a></li><li><span aria-current="page">API et services</span></li></ol></nav>
+    <div class="pg-grid">
+      <div>
+        <h1><span class="eyebrow h1-kicker">Développement d’API et backend</span> <span class="h1-line">Une API que vous pouvez faire évoluer sans rien casser.</span></h1>
+        <p class="hero-lede">Nous développons des services REST et gRPC de production en Spring Boot ou NestJS, dans votre dépôt et selon vos conventions. La conception du schéma, l’authentification, la documentation et les tests font partie du livrable, et chaque service est livré conteneurisé, son pipeline déjà branché.</p>
+        <div class="actions reveal" style="--d:.1s">
+          <a class="btn" href="/fr/?service=API+or+microservice#contact">Obtenir un devis à prix fixe</a>
+          <a class="btn btn-line" href="#process">Méthode <span class="chev" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="pg-card reveal" style="--d:.16s">
+        <div class="svc-price">
+          <div class="p num"><span class="from">dès</span>€1,500<small>par service, 2–6 semaines</small></div>
+        </div>
+        <ul class="facts">
+          <li><b>48 heures</b><span>entre votre demande et un périmètre, un prix et un calendrier écrits</span></li>
+          <li><b>Prix fixe</b><span>convenu d’avance ; chaque changement fait l’objet d’un devis, jamais d’une facture surprise</span></li>
+          <li><b>30 jours</b><span>de support après la mise en ligne, inclus dans chaque offre</span></li>
+        </ul>
+        <a class="btn" href="/fr/?service=API+or+microservice#contact">Envoyer une demande</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white pg-svc">
+  <div class="wrap">
+    <article data-tone="api" class="svc">
+      <div class="svc-text reveal">
+        <h2 class="svc-h">Des API et des services bâtis pour durer</h2>
+        <p>Des services REST et gRPC de production en Spring Boot (Java 17) ou NestJS, développés dans votre dépôt et selon vos conventions dès le premier commit. La conception du schéma, l’authentification et la documentation OpenAPI font partie du livrable, pas d’une demande de modification, et chaque service est livré conteneurisé, son pipeline déjà branché.</p>
+        <div class="ships"><b>Ce qui est livré</b><ul class="ck"><li>Service Spring Boot ou NestJS</li><li>REST / gRPC, authentification, limitation de débit</li><li>Conception et optimisation du schéma MySQL</li><li>Documentation OpenAPI</li><li>Suite de tests automatisés</li><li>Conteneurisé avec Docker, CI/CD inclus</li></ul></div>
+      </div>
+      <div class="viz reveal" style="--d:.1s" aria-hidden="true">
+        <div class="viz-card" data-parallax=".05" data-max="12">
+          <div class="v-head"><span>orders-service</span><span class="pill neutral">OpenAPI 3.1</span></div>
+          <ul class="v-end">
+            <li><span class="m get">GET</span>/orders/{id}</li>
+            <li><span class="m post">POST</span>/orders</li>
+            <li><span class="m patch">PATCH</span>/orders/{id}/status</li>
+            <li><span class="m del">DELETE</span>/orders/{id}</li>
+          </ul>
+          <div class="v-foot"><span class="pill ok">Authentification</span><span class="pill ok">Limitation de débit</span><span class="pill ok">Tests au vert</span><span class="pill neutral">Docker</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section bg-mist">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Pour qui</p>
+      <h2 class="h-section">Vous vous reconnaissez ?</h2>
+    </div>
+    <div class="who-grid">
+      <ul class="who reveal">
+        <li><span class="n" aria-hidden="true">01</span><span>Les équipes dont l’API a été développée dans l’urgence et casse à chaque modification.</span></li>
+        <li><span class="n" aria-hidden="true">02</span><span>Les produits dont la logique métier est éparpillée entre un monolithe, des scripts et des tableurs.</span></li>
+        <li><span class="n" aria-hidden="true">03</span><span>Les équipes qui ont besoin d’un nouveau service bien construit, mais n’ont aucun ingénieur backend disponible pour le développer.</span></li>
+      </ul>
+      <div class="who-cards">
+      <div data-tone="api" class="card sym reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5H8a2 2 0 0 0-2 2v3l-2 2 2 2v3a2 2 0 0 0 2 2h.5M15.5 5h.5a2 2 0 0 1 2 2v3l2 2-2 2v3a2 2 0 0 1-2 2h-.5"/></svg></div>
+        <q>Notre API a été développée dans l’urgence et chaque modification casse quelque chose.</q>
+        <div class="fix"><b>Ce que vous obtenez</b>Un service Spring Boot ou NestJS avec un schéma pensé, une authentification, une documentation OpenAPI et une suite de tests automatisés, développé directement dans votre dépôt.</div>
+      </div>
+<div data-tone="api" class="card sym reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></div>
+        <q>Il nous faut du renfort backend senior, sans recruter à temps plein.</q>
+        <div class="fix"><b>Ce que vous obtenez</b>Un forfait mensuel d’heures d’ingénierie, avec réponse le jour même en heure CET, un rapport de tout ce qui a été livré, et aucun recrutement à mener.</div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white pg-doc">
+  <div class="wrap">
+    <div class="stage reveal" data-tone="api">
+      <div class="stage-inner">
+        <div class="stage-top"><p class="doc-label" id="doc-label">Exemple de ce que vous recevez sous 48 heures</p></div>
+        <div class="doc-stack" data-parallax=".035">
+          <article class="doc" data-proposal="3" aria-describedby="doc-label">
+            <div class="doc-head"><span class="t">Devis à prix fixe</span><span class="ref">Scavelo · exemple</span></div>
+            <div class="doc-body">
+              <div class="doc-row"><span class="k">Projet</span><span class="v" data-f="project">Service de commandes en Spring Boot (Java 17)</span></div>
+              <div class="doc-row"><span class="k">Problème</span><span class="v" data-f="problem">La logique des commandes est éparpillée entre un monolithe et un tableur ; chaque modification risque de casser le tunnel de commande.</span></div>
+              <div class="doc-row"><span class="k">Livrables</span><span class="v"><ul class="ck" data-f="items"><li>Endpoints REST et gRPC avec authentification et limitation de débit</li><li>Schéma MySQL conçu et indexé selon les modes d’accès</li><li>Documentation OpenAPI et client généré</li><li>Suite de tests automatisés couvrant 85%+ des règles métier</li><li>Conteneurisé avec Docker, déployé via votre CI/CD</li></ul></span></div>
+              <div class="doc-row"><span class="k">Délai</span><span class="v" data-f="time">2–3 semaines, développé dans votre dépôt</span></div>
+              <div class="doc-row"><span class="k">Support</span><span class="v">30 jours après la mise en ligne, inclus</span></div>
+              <div class="doc-total"><span class="k">Prix fixe, convenu avant le démarrage</span><span class="price num" data-f="price">€1,800</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="section bg-mist">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Méthode</p>
+      <h2 class="h-section">Quatre étapes, à chaque fois.</h2>
+      <p class="lead">Audit d’une semaine ou projet de trois mois, voici comment se déroule une collaboration avec Scavelo.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n num">01</div><h3>Vous décrivez le problème</h3><p>Envoyez quelques phrases via le formulaire. Sous 48 heures, vous recevez un périmètre écrit, un prix fixe et un calendrier. Sans engagement, et sans appel sauf si vous le demandez.</p></div>
+      <div class="step reveal" style="--d:.1s"><div class="n num">02</div><h3>Un logiciel qui tourne, chaque semaine</h3><p>Le travail se fait dans votre dépôt dès le premier jour, selon vos conventions et via votre processus de revue. Chaque semaine, vous recevez quelque chose que vous pouvez exécuter, pas un simple point d’avancement.</p></div>
+      <div class="step reveal" style="--d:.2s"><div class="n num">03</div><h3>Nous livrons en production</h3><p>Livrer, c’est être en production dans votre environnement : tests au vert, infrastructure définie en code, documentation rédigée, tableaux de bord en place. Votre équipe peut le faire évoluer sans nous.</p></div>
+      <div class="step reveal" style="--d:.3s"><div class="n num">04</div><h3>Trente jours déjà inclus</h3><p>Chaque offre à prix fixe couvre un mois de correctifs et de questions après la mise en ligne. Passez au forfait mensuel si vous souhaitez que nous restions. Rien n’est reconduit automatiquement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="wrap faq-grid">
+    <div class="sec-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h-section">Vos questions avant de commencer.</h2>
+    </div>
+    <div class="faq reveal" style="--d:.08s">
+      <details><summary>Travaillez-vous dans notre dépôt ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui. Le travail se fait dans votre dépôt dès le premier commit, selon votre modèle de branches, vos conventions et votre processus de revue : votre équipe relit chaque modification et le code lui appartient pleinement.</div></details>
+      <details><summary>Développez-vous en Java ou en TypeScript ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Les deux. Nous développons en Spring Boot avec Java 17 ou en NestJS avec TypeScript, en général selon ce que votre équipe utilise déjà, pour qu’elle puisse maintenir le code après la livraison.</div></details>
+      <details><summary>Et si nous avons besoin d’un renfort backend dans la durée ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Le forfait d’ingénierie vous donne 25 heures de renfort backend senior par mois pour €1,500, avec une réponse le jour même aux heures ouvrées CET et un rapport mensuel de tout ce qui a été livré.</div></details>
+      <details><summary>Comment fonctionne concrètement le prix fixe ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Envoyez votre demande et vous recevez un périmètre d’une page couvrant livrables, prix et calendrier. Le travail démarre après un acompte de 50% et le solde est dû à la livraison. Tout ce qui sort de ce périmètre écrit est chiffré séparément avant d’être réalisé, de sorte que la facture finale correspond au montant convenu.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section dark contact">
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 class="h-section">Dites-nous ce qui est lent, manquant ou manuel.</h2>
+      <p class="lead">Deux phrases suffisent pour commencer. Votre demande arrive directement chez les ingénieurs qui la réaliseraient.</p>
+      <ul class="ck">
+        <li>Une réponse sous un jour ouvré</li>
+        <li>Un devis écrit à prix fixe sous 48 heures</li>
+        <li>Sans engagement, et sans appel sauf si vous le demandez</li>
+      </ul>
+    </div>
+    <div class="cta-side reveal" style="--d:.1s">
+      <a class="btn btn-light" href="/fr/?service=API+or+microservice#contact">Obtenir un devis à prix fixe <span class="chev" aria-hidden="true"></span></a>
+      <span class="note">Réponse sous un jour ouvré.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-mist">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Autres services</p>
+      <h2 class="h-section">D’autres façons de vous aider.</h2>
+    </div>
+    <div class="rel-grid">
+      <a data-tone="web" class="rel reveal" href="/fr/web-design/"><b>Sites et applications web</b><span><span><span class="from">dès</span>€500</span><span class="chev" aria-hidden="true"></span></span></a>
+      <a data-tone="brand" class="rel reveal" href="/fr/logo-design/"><b>Logo et identité visuelle</b><span><span><span class="from">dès</span>€100</span><span class="chev" aria-hidden="true"></span></span></a>
+      <a data-tone="shop" class="rel reveal" href="/fr/online-stores/"><b>Un e-commerce pensé pour vendre</b><span><span><span class="from">dès</span>€4,800</span><span class="chev" aria-hidden="true"></span></span></a>
+      <a data-tone="search" class="rel reveal" href="/fr/elasticsearch/"><b>Une recherche qui comprend l’intention</b><span><span><span class="from">dès</span>€450</span><span class="chev" aria-hidden="true"></span></span></a>
+      <a data-tone="ai" class="rel reveal" href="/fr/ai-assistants/"><b>Des assistants IA fondés sur vos propres contenus</b><span><span><span class="from">dès</span>€2,400</span><span class="chev" aria-hidden="true"></span></span></a>
+      <a data-tone="ops" class="rel reveal" href="/fr/deployment/"><b>Un déploiement auquel vous n’avez plus à penser</b><span><span><span class="from">dès</span>€1,200</span><span class="chev" aria-hidden="true"></span></span></a>
+      <a data-tone="review" class="rel reveal" href="/fr/ai-review/"><b>Audit d’IA en production</b><span><span><span class="from">dès</span>€1,400</span><span class="chev" aria-hidden="true"></span></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/fr/"><span class="mark">Scavelo<i>.</i></span></a>
+        <p>Un studio d’ingénierie qui conçoit sites web, boutiques en ligne, backends, moteurs de recherche et systèmes d’IA appliquée pour les équipes produit en Europe et aux États-Unis.</p>
+      </div>
+      <div><h4>Développement</h4><ul><li><a href="/fr/web-design/">Sites et applications web</a></li><li><a href="/fr/logo-design/">Création de logo</a></li><li><a href="/fr/online-stores/">E-commerce</a></li><li><a href="/fr/elasticsearch/">Recherche et Elasticsearch</a></li><li><a href="/fr/api-development/">API et services</a></li><li><a href="/fr/ai-assistants/">Assistants IA</a></li><li><a href="/fr/deployment/">Déploiement</a></li><li><a href="/fr/ai-review/">Audit d’IA en production</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="/fr/#pricing">Tarifs</a></li><li><a href="/fr/#process">Méthode</a></li><li><a href="/fr/#faq">FAQ</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="/fr/#contact">Envoyer une demande</a></li><li>Tirana, Albanie</li><li>Royaume-Uni</li><li>Heure d’Europe centrale</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2027 Scavelo. Tous droits réservés.</span>
+      <span><a href="/fr/privacy.html">Politique de confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/i18n/i18n.js"></script>
+<script src="/i18n/fr.js"></script>
+<script src="/assets/page.js"></script>
+</body>
+</html>

@@ -1,7 +1,8 @@
-/* Scavelo language support, shared by index.html and privacy.html.
-   English lives in the HTML itself. Every other language is a file next to this one
-   (i18n/<code>.js) that is only downloaded when a visitor picks it.
-   To add a language: create i18n/<code>.js with the same shape as sq.js and add it to LANGS. */
+/* Scavelo language support, shared by every page.
+   English pages live at /, and each other language has its own copy under /<code>/, written by
+   tools/build-languages.js from the English page and i18n/<code>.js. This file provides the language menu,
+   moves visitors between the copies, and loads a language file when a script needs one.
+   To add a language: create i18n/<code>.js with the same shape as sq.js, add it to LANGS, and run the build. */
 (function () {
   var LANGS = [
     { code: 'en', name: 'English' },
@@ -55,26 +56,46 @@
     });
   }
 
-  /* Starting language: ?lang= in the URL, then the visitor's saved choice, then their browser language. */
-  function detect() {
-    var pick = null;
-    try { pick = new URLSearchParams(location.search).get('lang') || localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    if (pick && codes.indexOf(pick) >= 0) return pick;
-    var prefs = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < prefs.length; i++) {
-      var primary = String(prefs[i]).toLowerCase().split('-')[0];
-      if (codes.indexOf(primary) >= 0) return primary;
-    }
-    return 'en';
+  /* Every language has its own copy of each page: English at /, the others under /<code>/
+     (built by tools/build-languages.js). These helpers move a visitor between the copies. */
+  var LANG_PREFIX = new RegExp('^/(' + codes.filter(function (c) { return c !== 'en'; }).join('|') + ')(?=/)');
+
+  /* The language of the page being shown, from <html lang>. */
+  function pageLang() {
+    var l = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    return codes.indexOf(l) >= 0 ? l : 'en';
+  }
+
+  /* The address of this page in another language. A page that has no copy in that language
+     (see data-langs on <html>), and the 404 page (data-lang-home), lead to that language's home page. */
+  function urlFor(code) {
+    var html = document.documentElement;
+    var path = location.pathname.replace(LANG_PREFIX, '') || '/';
+    var langs = (html.getAttribute('data-langs') || codes.join(' ')).split(/\s+/);
+    if (html.hasAttribute('data-lang-home') || langs.indexOf(code) < 0) path = '/';
+    var search = '';
+    try { var q = new URLSearchParams(location.search); q.delete('lang'); search = q.toString() ? '?' + q : ''; } catch (e) {}
+    return (code === 'en' ? '' : '/' + code) + path + search + location.hash;
   }
 
   function remember(code) {
     try { localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
-    try {
-      var u = new URL(location.href);
-      if (code === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
-      history.replaceState(null, '', u);
-    } catch (e) {}
+  }
+
+  /* The language menu: remember the choice and open the page in that language. */
+  function go(code) {
+    remember(code);
+    if (code !== pageLang()) location.href = urlFor(code);
+  }
+
+  /* A visitor who chose a language before, or an old link with ?lang=<code>, is taken to that
+     language's copy of the page. Nothing happens otherwise, so search engines see each page as it is. */
+  function followChoice() {
+    var pick = null;
+    try { pick = new URLSearchParams(location.search).get('lang') || localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (!pick || codes.indexOf(pick) < 0 || pick === pageLang()) return false;
+    location.replace(urlFor(pick));
+    return true;
   }
 
   /* The menu: a compact button (globe + code) that opens a list of languages in their own names. */
@@ -106,13 +127,14 @@
 
   var ui = null;
   function mountMenu(root, onPick) {
+    var here = store[pageLang()], label = function (en) { return (here && here.strings && here.strings[en]) || en; };
     if (!document.getElementById('scavelo-lang-css')) {
       var st = document.createElement('style'); st.id = 'scavelo-lang-css'; st.textContent = CSS; document.head.appendChild(st);
     }
     root.innerHTML =
-      '<button type="button" class="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Choose language">' +
+      '<button type="button" class="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="' + label('Choose language') + '">' +
       GLOBE + '<span class="lang-current">EN</span>' + CARET + '</button>' +
-      '<div class="lang-menu" id="lang-menu" role="menu" aria-label="Language" hidden>' +
+      '<div class="lang-menu" id="lang-menu" role="menu" aria-label="' + label('Language') + '" hidden>' +
       LANGS.map(function (l) {
         return '<button type="button" role="menuitemradio" aria-checked="false" data-lang="' + l.code + '" lang="' + l.code + '">' +
           TICK + '<span class="lang-name">' + l.name + '</span><span class="lang-code">' + l.code.toUpperCase() + '</span></button>';
@@ -151,5 +173,5 @@
   }
   function setLoading(on) { if (ui) ui.btn.classList.toggle('loading', !!on); }
 
-  window.ScaveloI18n = { LANGS: LANGS, load: load, translate: translate, detect: detect, remember: remember, mountMenu: mountMenu, setCurrent: setCurrent, setLoading: setLoading };
+  window.ScaveloI18n = { LANGS: LANGS, load: load, translate: translate, pageLang: pageLang, urlFor: urlFor, go: go, followChoice: followChoice, remember: remember, mountMenu: mountMenu, setCurrent: setCurrent, setLoading: setLoading };
 })();

@@ -7,6 +7,13 @@
 <meta name="description" content="Web design, online stores and logos for businesses in the UK, EU and US. A written scope and fixed price within 48 hours. Send a brief today.">
 <!-- EDIT: set to your live domain once DNS is pointed -->
 <link rel="canonical" href="https://scavelostudio.co.uk/">
+<link rel="alternate" hreflang="en" href="https://scavelostudio.co.uk/">
+<link rel="alternate" hreflang="sq" href="https://scavelostudio.co.uk/sq/">
+<link rel="alternate" hreflang="it" href="https://scavelostudio.co.uk/it/">
+<link rel="alternate" hreflang="de" href="https://scavelostudio.co.uk/de/">
+<link rel="alternate" hreflang="fr" href="https://scavelostudio.co.uk/fr/">
+<link rel="alternate" hreflang="es" href="https://scavelostudio.co.uk/es/">
+<link rel="alternate" hreflang="x-default" href="https://scavelostudio.co.uk/">
 <meta name="theme-color" content="#FBFBFD">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scavelo">
@@ -470,7 +477,7 @@
         <p>For product search that is slow, irrelevant or still running on SQL LIKE queries. Start with a fixed-price audit: a findings report, quick wins implemented on the spot and a prioritised roadmap within five business days. Or go straight to a full Elasticsearch build with relevance tuning, autocomplete, typo tolerance and faceted filtering. Either way you get the numbers before and after.</p>
         <div class="ships"><b>What ships</b><ul class="ck"><li>Relevance and latency findings report</li><li>Query and index optimisation</li><li>Autocomplete, typo tolerance, facets</li><li>SQL-to-Elasticsearch migration</li><li>Log analytics and dashboards</li><li>Measured before/after benchmarks</li></ul></div>
         <div class="svc-price">
-          <div class="p num">€450<small>audit, 5 business days</small></div>
+          <div class="p num"><span class="from">from</span>€450<small>audit, 5 business days</small></div>
           <div class="p num"><span class="from">from</span>€1,500<small>full build, 2–4 weeks</small></div>
           <a class="link more-link" id="more-elasticsearch" aria-labelledby="more-elasticsearch h-elasticsearch" href="/elasticsearch/">Learn more <span class="chev" aria-hidden="true"></span></a>
           <a class="link" href="#contact">Book an audit <span class="chev" aria-hidden="true"></span></a>
@@ -634,6 +641,7 @@
       <div data-tone="ai" class="row"><div><b>Multi-source assistant</b><span>Several content sources, single sign-on, usage analytics and permission filtering.</span></div><div class="p num"><span class="from">from</span>€4,500</div></div>
     </div>
     <p class="terms reveal">Fixed-price work is invoiced 50% on signature and 50% on delivery. Anything outside the written scope is quoted before it is built, never absorbed silently and never added to an invoice you have not seen. Retainers are billed monthly in advance.</p>
+    <p class="guide-link reveal" data-only-langs="en sq"><a class="link" href="/guides/website-cost/">How much does a website cost? Read the full guide <span class="chev" aria-hidden="true"></span></a></p>
   </div>
 </section>
 
@@ -742,7 +750,7 @@
           </select></div>
       <div class="f"><label for="brief">Your brief</label><textarea id="brief" name="brief" placeholder="What is slow, missing or manual? Two sentences is fine." required toolparamdescription="What the person needs, in their own words: what is slow, missing or manual today. Two sentences is enough."></textarea></div>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" toolparamdescription="Spam trap. Always leave this unchecked.">
-      <label class="consent"><input type="checkbox" id="consent" name="consent" required toolparamdescription="Required to send. Tick it only if the person has agreed that Scavelo may store this brief to reply to it, as described in the privacy notice at https://scavelostudio.co.uk/privacy.html."><span>I agree that Scavelo may store this brief to reply to it, as described in the <a href="privacy.html">privacy notice</a>.</span></label>
+      <label class="consent"><input type="checkbox" id="consent" name="consent" required toolparamdescription="Required to send. Tick it only if the person has agreed that Scavelo may store this brief to reply to it, as described in the privacy notice at https://scavelostudio.co.uk/privacy.html."><span>I agree that Scavelo may store this brief to reply to it, as described in the <a href="/privacy.html">privacy notice</a>.</span></label>
       <div class="f-foot">
         <button class="btn btn-light" type="submit" id="submit-btn">Send brief</button>
         <span class="note">Reply within one business day.</span>
@@ -762,24 +770,25 @@
         <p>An engineering studio building websites, online stores, backend, search and applied AI systems for product teams in Europe and the US.</p>
       </div>
       <div><h4>Build</h4><ul><li><a href="/web-design/">Websites and web apps</a></li><li><a href="/logo-design/">Logo design</a></li><li><a href="/online-stores/">E-commerce</a></li><li><a href="/elasticsearch/">Search and Elasticsearch</a></li><li><a href="/api-development/">APIs and services</a></li><li><a href="/ai-assistants/">AI assistants</a></li><li><a href="/deployment/">Deployment</a></li><li><a href="/ai-review/">AI production review</a></li></ul></div>
-      <div><h4>Studio</h4><ul><li><a href="#pricing">Pricing</a></li><li><a href="#process">How we work</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="#pricing">Pricing</a></li><li data-only-langs="en sq"><a href="/guides/website-cost/">Website cost guide</a></li><li><a href="#process">How we work</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#contact">Send a brief</a></li><li>Tirana, Albania</li><li>United Kingdom</li><li>Central European Time</li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2027 Scavelo. All rights reserved.</span>
-      <span><a href="privacy.html">Privacy notice</a></span>
+      <span><a href="/privacy.html">Privacy notice</a></span>
     </div>
   </div>
 </footer>
 
-<script src="i18n/i18n.js"></script>
+<script src="/i18n/i18n.js"></script>
 <script>
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---- Languages: English is in the HTML; the others load from i18n/<code>.js on demand (see i18n/i18n.js) ---- */
-let lang='en',dict=null; // dict holds the chosen language's data; null means English
+/* ---- Languages ---- */
+/* The page is already written in its language; a translated copy also loads its language file before this script,
+   for the text the script writes itself (proposal tabs, menu label, form messages). dict is null in English. */
+const lang=ScaveloI18n.pageLang(),dict=lang==='en'?null:(window.SCAVELO_I18N[lang]||null);
 const t=en=>(dict&&dict.strings[en])||en;
-const I18N_SKIP='script,style,[data-f],#doc-tabs,#msg,#phone-err,#submit-btn,#lang,[data-i18n-skip]';
 
 /* ---- Header: hairline once the page scrolls, dark glass over dark sections ---- */
 const nav=document.getElementById('nav'),menuBtn=document.getElementById('menu-btn'),links=document.getElementById('links');
@@ -1012,36 +1021,10 @@ form.addEventListener('submit',e=>{
     e.respondWith(done.then(()=>({sent:!!lastMsg&&lastMsg.kind==='ok',message:lastMsg?lastMsg.en:''})));
 });
 
-/* ---- Language menu: ?lang= in the URL, then the saved choice, then the browser language ---- */
-const EN_META={title:document.title,description:document.querySelector('meta[name="description"]').content};
-let langRequest=0;
-async function setLang(next,persist){
-  const ticket=++langRequest;let data=null;
-  if(next!=='en'){
-    ScaveloI18n.setLoading(true);
-    try{data=await ScaveloI18n.load(next)}catch(e){console.warn('Scavelo:',e.message);ScaveloI18n.setLoading(false);return}
-    ScaveloI18n.setLoading(false);
-    if(ticket!==langRequest)return; // a newer choice arrived while this one was loading
-  }
-  lang=next;dict=data;
-  document.documentElement.lang=lang;
-  ScaveloI18n.translate(dict&&dict.strings,I18N_SKIP);
-  document.title=dict?dict.meta.title:EN_META.title;
-  document.querySelector('meta[name="description"]').content=dict?dict.meta.description:EN_META.description;
-  ScaveloI18n.setCurrent(lang);
-  menuBtn.setAttribute('aria-label',t(links.classList.contains('open')?'Close menu':'Open menu'));
-  tabs.querySelectorAll('.doc-tab').forEach((b,i)=>{b.textContent=P(i).tab});
-  if(current>=0)fill(P(current));
-  moveIndicator();
-  if(!submitBtn.disabled)submitBtn.textContent=t('Send brief');
-  if(lastMsg)show(lastMsg.kind,lastMsg.en);
-  if(phone.closest('.f').classList.contains('has-err')||phone.validationMessage)checkPhone(phone.closest('.f').classList.contains('has-err'));
-  if(persist)ScaveloI18n.remember(lang);
-}
-ScaveloI18n.mountMenu(document.getElementById('lang'),code=>setLang(code,true));
-ScaveloI18n.setCurrent('en');
-const startLang=ScaveloI18n.detect();
-if(startLang!=='en')setLang(startLang,false);
+/* ---- Language menu: every language has its own copy of this page (see tools/build-languages.js); the menu opens it ---- */
+ScaveloI18n.mountMenu(document.getElementById('lang'),ScaveloI18n.go);
+ScaveloI18n.setCurrent(lang);
+ScaveloI18n.followChoice();
 </script>
 </body>
 </html>

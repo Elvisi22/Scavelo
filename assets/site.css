@@ -684,3 +684,15 @@ html[lang="de"] .pg-hero h1,html[lang="fr"] .pg-hero h1{hyphens:auto}
 .rel .chev{color:var(--accent)}
 .rel:hover .chev{transform:translateX(3px)}
 .nf .hero-head{padding-bottom:clamp(72px,9vw,120px)}
+
+/* =========================================================
+   Guides
+   ========================================================= */
+.factors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:1000px){.factors{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.factors{grid-template-columns:1fr;gap:14px}}
+.factor{padding:30px 28px 28px;border-radius:var(--r);background:#fff;box-shadow:var(--sh-1)}
+.factor .n{display:block;margin-bottom:18px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--accent)}
+.factor h3{margin-bottom:10px;font-size:20px;line-height:1.25;letter-spacing:-.02em}
+.factor p{font-size:15.5px;line-height:1.55;color:var(--ink-3)}
+.guide-link{margin-top:28px}
